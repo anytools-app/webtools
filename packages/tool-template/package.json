@@ -1,0 +1,18 @@
+{
+  "name": "tool-template",
+  "version": "0.0.1",
+  "type": "module",
+  "bin": {
+    "tool-template": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsup src/cli.ts --format esm,cjs --dts --clean",
+    "dev": "tsup src/cli.ts --format esm,cjs --dts --watch --clean",
+    "start": "node dist/cli.js"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
