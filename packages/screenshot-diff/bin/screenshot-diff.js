@@ -293,9 +293,11 @@ async function main() {
     const shot1Path = `${OUT_DIR}/${viewport.key}-${shot1Name}.png`
     const shot2Path = `${OUT_DIR}/${viewport.key}-${shot2Name}.png`
 
-    // 同じ viewport 内では順番に撮る（リソース節約とログの見やすさ優先）
-    await capture(SHOTS[0], viewport, shot1Path)
-    await capture(SHOTS[1], viewport, shot2Path)
+    // 同じ viewport 内の2ショットを平行で撮影して時間短縮
+    await Promise.all([
+      capture(SHOTS[0], viewport, shot1Path),
+      capture(SHOTS[1], viewport, shot2Path),
+    ])
 
     const diffPath = `${OUT_DIR}/${viewport.key}-${shot1Name}-${shot2Name}-diff.png`
     diffImages(shot1Path, shot2Path, diffPath)
